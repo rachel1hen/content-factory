@@ -7,6 +7,7 @@ WAV output is fine: MPT saves the response bytes and ffmpeg sniffs the content.
 import io
 import re
 
+import numpy as np
 import soundfile as sf
 from fastapi import FastAPI, Response
 from pydantic import BaseModel
@@ -34,6 +35,13 @@ def get_pipeline(voice: str) -> KPipeline:
     if lang not in _pipelines:
         _pipelines[lang] = KPipeline(lang_code=lang)
     return _pipelines[lang]
+
+
+def _to_numpy(audio):
+    # kokoro yields torch tensors for some inputs and numpy arrays for others.
+    if hasattr(audio, "detach"):
+        return audio.detach().cpu().numpy()
+    return np.asarray(audio)
 
 
 class SpeechRequest(BaseModel):
@@ -73,16 +81,10 @@ def speech(req: SpeechRequest):
         return Response(content=b"", status_code=400)
     speed = max(0.5, min(2.0, req.speed))
     pipeline = get_pipeline(req.voice)
-    chunks = []
-    for _, _, audio in pipeline(text, voice=req.voice, speed=speed):
-        chunks.append(audio)
+    chunks = [_to_numpy(audio) for _, _, audio in pipeline(text, voice=req.voice, speed=speed)]
     if not chunks:
         return Response(content=b"", status_code=500)
-    import numpy as np
-
-    audio = (
-        np.concatenate(chunks) if len(chunks) > 1 else chunks[0]
-    ).cpu().numpy()
+    audio = np.concatenate(chunks) if len(chunks) > 1 else chunks[0]
     buf = io.BytesIO()
     sf.write(buf, audio, SAMPLE_RATE, format="WAV")
     return Response(content=buf.getvalue(), media_type="audio/wav")

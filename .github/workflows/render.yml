@@ -63,7 +63,7 @@ jobs:
 
       - name: Smoke-test Kokoro synthesis
         run: |
-          code=$(curl -s -o /tmp/tts.bin -w "%{http_code}" -X POST http://127.0.0.1:8880/v1/audio/speech             -H "Content-Type: application/json"             -d '{"model":"kokoro","voice":"af_heart","input":"Hello from the pipeline.","response_format":"mp3"}')
+          code=$(curl -s -o /tmp/tts.bin -w "%{http_code}" -X POST http://127.0.0.1:8880/v1/audio/speech             -H "Content-Type: application/json"             -d '{"model":"kokoro","voice":"af_heart","input":"This is a longer smoke test sentence. It has multiple clauses, like a real narration script, so the pipeline exercises its chunk handling path exactly the way MoneyPrinterTurbo will call it during a real render.","response_format":"mp3"}')
           echo "HTTP $code, bytes: $(stat -c%s /tmp/tts.bin)"
           if [ "$code" != "200" ]; then echo "---- kokoro.log ----"; cat kokoro.log; exit 1; fi
 
