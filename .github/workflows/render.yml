@@ -36,7 +36,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-${{ runner.os }}-v1
+          key: hf-${{ runner.os }}-v2
 
       - name: Install system deps (espeak-ng for Kokoro G2P)
         run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
@@ -48,6 +48,8 @@ jobs:
         run: |
           mkdir -p "$MPT_HOME"
           cp ci/config.toml "$MPT_HOME/config.toml"
+          mkdir -p "$MPT_HOME/resource/fonts"
+          cp ci/fonts/* "$MPT_HOME/resource/fonts/"
 
       - name: Start Kokoro TTS
         run: |

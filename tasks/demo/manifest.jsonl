@@ -1,1 +1,42 @@
-{"video_subject": "समुद्र खारा क्यों है", "video_script": "हर नदी धरती का कूरियर है — और उसका सामान है नमक। बारिश थोड़ी अम्लीय होती है। वो चट्टानों को चुभकर कैल्शियम और सोडियम क्लोराइड निकालती है, और नदियाँ उसे ढलान पर बहाकर समंदर तक पहुँचा देती हैं। हर नदी, दुनिया में हर जगह, हमेशा एक ही डिलीवरी कर रही है। समुद्र का कोई निकास नहीं है। नमक भाप बनकर नहीं उड़ता, नीचे नहीं बैठता — बस पिछले चार अरब साल से जमा होता आ रहा है। साढ़े तीन प्रतिशत नमक — न यह भरता है, न कम होता है। तो बात समझिए: समुद्र धरती का खज़ाना है। हर कण जो कभी ज़मीन से धुलकर आया, आज भी वहाँ ब्याज कमा रहा है।", "video_language": "hi", "video_source": "local", "video_materials": [{"provider": "local", "url": "assets/01.mp4", "duration": 0}, {"provider": "local", "url": "assets/02.png", "duration": 0}, {"provider": "local", "url": "assets/03.png", "duration": 0}, {"provider": "local", "url": "assets/04.png", "duration": 0}, {"provider": "local", "url": "assets/05.mp4", "duration": 0}], "video_aspect": "9:16", "image_motion": "zoom", "video_concat_mode": "sequential", "video_clip_duration": 5, "match_materials_to_script": true, "voice_name": "kokoro:hf_alpha", "bgm_type": "", "subtitle_enabled": true}
+{
+  "video_subject": "समुद्र खारा क्यों है",
+  "video_script": "हर नदी धरती का कूरियर है — और उसका सामान है नमक। बारिश थोड़ी अम्लीय होती है। वो चट्टानों को चुभकर कैल्शियम और सोडियम क्लोराइड निकालती है, और नदियाँ उसे ढलान पर बहाकर समंदर तक पहुँचा देती हैं। हर नदी, दुनिया में हर जगह, हमेशा एक ही डिलीवरी कर रही है। समुद्र का कोई निकास नहीं है। नमक भाप बनकर नहीं उड़ता, नीचे नहीं बैठता — बस पिछले चार अरब साल से जमा होता आ रहा है। साढ़े तीन प्रतिशत नमक — न यह भरता है, न कम होता है। तो बात समझिए: समुद्र धरती का खज़ाना है। हर कण जो कभी ज़मीन से धुलकर आया, आज भी वहाँ ब्याज कमा रहा है।",
+  "video_language": "hi",
+  "video_source": "local",
+  "video_materials": [
+    {
+      "provider": "local",
+      "url": "assets/01.mp4",
+      "duration": 0
+    },
+    {
+      "provider": "local",
+      "url": "assets/02.png",
+      "duration": 0
+    },
+    {
+      "provider": "local",
+      "url": "assets/03.png",
+      "duration": 0
+    },
+    {
+      "provider": "local",
+      "url": "assets/04.png",
+      "duration": 0
+    },
+    {
+      "provider": "local",
+      "url": "assets/05.mp4",
+      "duration": 0
+    }
+  ],
+  "video_aspect": "9:16",
+  "image_motion": "zoom",
+  "video_concat_mode": "sequential",
+  "video_clip_duration": 5,
+  "match_materials_to_script": true,
+  "voice_name": "kokoro:hf_alpha",
+  "bgm_type": "",
+  "subtitle_enabled": true,
+  "font_name": "Nirmala.ttc"
+}

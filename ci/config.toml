@@ -1,6 +1,6 @@
 # MoneyPrinterTurbo configuration for CI rendering.
 # No API keys live here — the pipeline is fully local/free:
-# local images, Kokoro TTS (local server), Whisper-small for subtitles.
+# local images, Kokoro TTS (local server), Whisper-medium for subtitles.
 
 [app]
 hide_config = true
@@ -8,14 +8,16 @@ hide_config = true
 subtitle_provider = "whisper"
 
 [whisper]
-model_size = "small"
+model_size = "medium"
 device = "cpu"
 compute_type = "int8"
+# Biases Whisper toward Hindi script when transcribing Hindi narration.
+initial_prompt = "समुद्र खारा क्यों होता है। यह एक हिंदी वर्णन है।"
 
 [kokoro]
 base_url = "http://127.0.0.1:8880/v1"
 model_id = "kokoro"
-voices = ["af_heart"]
+voices = ["af_heart", "hf_alpha", "hm_omega"]
 
 [chatterbox]
 base_url = "http://127.0.0.1:4123/v1"
