@@ -1,0 +1,5 @@
+mpt
+kokoro
+soundfile
+fastapi
+uvicorn

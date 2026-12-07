@@ -1,0 +1,23 @@
+# MoneyPrinterTurbo configuration for CI rendering.
+# No API keys live here — the pipeline is fully local/free:
+# local images, Kokoro TTS (local server), Whisper-small for subtitles.
+
+[app]
+hide_config = true
+# Subtitle provider: "whisper" gives best sync for local TTS (no timestamps from Kokoro).
+subtitle_provider = "whisper"
+
+[whisper]
+model_size = "small"
+device = "cpu"
+compute_type = "int8"
+
+[kokoro]
+base_url = "http://127.0.0.1:8880/v1"
+model_id = "kokoro"
+voices = ["af_heart"]
+
+[chatterbox]
+base_url = "http://127.0.0.1:4123/v1"
+model_id = "chatterbox"
+voices = ["default-Female"]

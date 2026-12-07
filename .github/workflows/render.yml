@@ -1,0 +1,75 @@
+name: render-shorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_file:
+        description: "Manifest to render (JSONL, relative to repo root)"
+        required: true
+        default: "tasks/demo/manifest.jsonl"
+  push:
+    paths:
+      - "tasks/**/manifest.jsonl"
+      - "tasks/**/assets/**"
+
+env:
+  MPT_HOME: ${{ github.workspace }}/.mpt
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('ci/requirements.txt') }}
+
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-v1
+
+      - name: Install dependencies
+        run: pip install -r ci/requirements.txt
+
+      - name: Configure MoneyPrinterTurbo
+        run: |
+          mkdir -p "$MPT_HOME"
+          cp ci/config.toml "$MPT_HOME/config.toml"
+
+      - name: Start Kokoro TTS
+        run: |
+          nohup python ci/kokoro_server.py > kokoro.log 2>&1 &
+          for i in $(seq 1 150); do
+            if curl -sf http://127.0.0.1:8880/health > /dev/null; then
+              echo "kokoro up after ~$((i * 2))s"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "kokoro failed to start"; cat kokoro.log; exit 1
+
+      - name: Render videos
+        run: mpt cli --batch-file "${{ github.event.inputs.task_file || 'tasks/demo/manifest.jsonl' }}" --bgm-type none
+
+      - name: Collect MP4s
+        run: |
+          mkdir -p out
+          find "$MPT_HOME/storage/tasks" -name '*.mp4' -exec cp -n {} out/ \;
+          ls -la out/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-videos
+          path: out/*.mp4
+          retention-days: 14
