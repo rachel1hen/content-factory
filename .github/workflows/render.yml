@@ -38,6 +38,9 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-${{ runner.os }}-v1
 
+      - name: Install system deps (espeak-ng for Kokoro G2P)
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+
       - name: Install dependencies
         run: pip install -r ci/requirements.txt
 
@@ -58,8 +61,18 @@ jobs:
           done
           echo "kokoro failed to start"; cat kokoro.log; exit 1
 
+      - name: Smoke-test Kokoro synthesis
+        run: |
+          code=$(curl -s -o /tmp/tts.bin -w "%{http_code}" -X POST http://127.0.0.1:8880/v1/audio/speech             -H "Content-Type: application/json"             -d '{"model":"kokoro","voice":"af_heart","input":"Hello from the pipeline.","response_format":"mp3"}')
+          echo "HTTP $code, bytes: $(stat -c%s /tmp/tts.bin)"
+          if [ "$code" != "200" ]; then echo "---- kokoro.log ----"; cat kokoro.log; exit 1; fi
+
       - name: Render videos
         run: mpt cli --batch-file "${{ github.event.inputs.task_file || 'tasks/demo/manifest.jsonl' }}" --bgm-type none
+
+      - name: Show Kokoro log on failure
+        if: failure()
+        run: cat kokoro.log || true
 
       - name: Collect MP4s
         run: |
